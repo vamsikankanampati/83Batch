@@ -8,4 +8,5 @@ test("@smoke_TC001 - Login_Logout", async ({ page }) => {
    await obj.openApplication();
    await obj.login();
    await obj.logout();
+console.log("loginout-execution is completed")
 });
