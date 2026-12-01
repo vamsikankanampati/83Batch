@@ -1,0 +1,24 @@
+import {test,devices} from '@playwright/test'
+
+test.use(devices['Pixel 5']); // Set device emulation
+test('TC_LoginLogout' , async({page}) =>{
+  await page.goto("https://sureshitacademy.in/hrms/login.php")
+  await page.locator("//input[@class='btn'][@value='Continue']").tap();
+    await page.waitForTimeout(3000)
+  console.log("Application opened")
+  await page.locator('[name="txtUserName"]').fill("sureshit")
+  await page.locator('[name="txtPassword"]').fill("sureshit")
+  await page.waitForTimeout(3000)
+  //await page.locator('[name="Submit"]').click()
+  await page.locator('[name="Submit"]').tap();
+  await page.waitForTimeout(3000)
+  console.log("Login Completed")
+  //await page.getByRole('link',{name:'Logout'}).click()
+  await page.getByRole('link',{name:'Logout'}).tap();
+  await page.waitForTimeout(3000)
+  console.log("Logout completed");
+  //await page.touchscreen.tap(100, 200); // Simulate a tap on the screen at coordinates (100, 200)
+
+}
+
+)
